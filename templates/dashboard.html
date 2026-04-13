@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - PetLink</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<!-- Mobile Menu Button -->
+<button class="mobile-menu-btn" onclick="toggleMobileSidebar()">☰</button>
+
+<div class="dashboard">
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <h2 onclick="window.location.href='/'">🐾 PetLink</h2>
+      </div>
+      <button class="toggle-sidebar" onclick="toggleSidebar()">◀</button>
+    </div>
+    
+    <div class="sidebar-nav">
+      <div class="dropdown-container">
+        <button class="dropdown-btn" id="dropdownBtn" onclick="toggleDashboardDropdown(event)">
+          <span class="nav-left">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </span>
+          <span class="dropdown-arrow" id="dropdownArrow">▼</span>
+        </button>
+        <div class="dropdown-content" id="dropdownContent">
+          <a href="#" onclick="scrollToSection('appointments-section'); return false;">
+            <span class="nav-icon">📅</span>
+            <span>My Appointments</span>
+          </a>
+          <a href="#" onclick="scrollToSection('pets-section'); return false;">
+            <span class="nav-icon">🐕</span>
+            <span>My Pets</span>
+          </a>
+          <a href="#" onclick="scrollToSection('book-section'); return false;">
+            <span class="nav-icon">✂️</span>
+            <span>Book Grooming</span>
+          </a>
+          <a href="#" onclick="scrollToSection('history-section'); return false;">
+            <span class="nav-icon">📋</span>
+            <span>Grooming History</span>
+          </a>
+          <a href="#" onclick="scrollToSection('reviews-section'); return false;">
+            <span class="nav-icon">⭐</span>
+            <span>My Reviews</span>
+          </a>
+          <a href="#" onclick="scrollToSection('payments-section'); return false;">
+            <span class="nav-icon">💰</span>
+            <span>Payment History</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="user-info">
+      <p>👤 {{ username }}</p>
+      <p class="role">{{ role|upper }}</p>
+    </div>
+    <button class="logout-btn" onclick="showLogoutModal()">
+      <span>🚪</span>
+      <span>Logout</span>
+    </button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main" id="mainContent">
+    <div class="welcome-header" id="dashboard-top">
+      <h1>Welcome back, {{ username }}! 🐾</h1>
+      <p>Manage your pets' grooming appointments and history.</p>
+    </div>
+
+    <!-- STATISTICS CARDS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🐕</div>
+        <h3>MY PETS</h3>
+        <p>3</p>
+        <small>2 dogs, 1 cat</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <h3>UPCOMING APPOINTMENTS</h3>
+        <p>2</p>
+        <small>Next: Tomorrow, 10:00 AM</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <h3>TOTAL GROOMING SESSIONS</h3>
+        <p>12</p>
+        <small>Lifetime</small>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <h3>MY RATING</h3>
+        <p>4.9</p>
+        <small>⭐ 5-star reviews</small>
+      </div>
+    </div>
+
+    <!-- MY APPOINTMENTS SECTION -->
+    <h2 class="section-title section-highlight" id="appointments-section">📅 My Appointments</h2>
+    <div class="appointment-list">
+      <div class="appointment-item">
+        <div class="appointment-date">
+          <div class="day">15</div>
+          <div class="month">APR</div>
+        </div>
+        <div class="appointment-details">
+          <div class="appointment-pet">🐕 Max - Golden Retriever</div>
+          <div class="appointment-service">Full Grooming + Nail Trim + Teeth Cleaning</div>
+          <div class="appointment-time">⏰ 10:00 AM - 11:30 AM | Stylist: Sarah</div>
+        </div>
+        <div class="appointment-status">
+          <span class="status-badge status-confirmed">✓ Confirmed</span>
+          <div style="margin-top: 10px;">
+            <button style="background: none; border: 1px solid #ef4444; color: #ef4444; padding: 5px 12px; border-radius: 8px; font-size: 11px; cursor: pointer;" onclick="alert('Cancel appointment?')">Cancel</button>
+            <button style="background: none; border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 12px; border-radius: 8px; font-size: 11px; margin-left: 5px; cursor: pointer;" onclick="alert('Reschedule appointment')">Reschedule</button>
+          </div>
+        </div>
+      </div>
+      <div class="appointment-item">
+        <div class="appointment-date">
+          <div class="day">22</div>
+          <div class="month">APR</div>
+        </div>
+        <div class="appointment-details">
+          <div class="appointment-pet">🐈 Luna - Persian Cat</div>
+          <div class="appointment-service">Bath + Brush + De-shedding + Nail Trim</div>
+          <div class="appointment-time">⏰ 2:00 PM - 3:00 PM | Stylist: Jessica</div>
+        </div>
+        <div class="appointment-status">
+          <span class="status-badge status-confirmed">✓ Confirmed</span>
+          <div style="margin-top: 10px;">
+            <button style="background: none; border: 1px solid #ef4444; color: #ef4444; padding: 5px 12px; border-radius: 8px; font-size: 11px; cursor: pointer;" onclick="alert('Cancel appointment?')">Cancel</button>
+            <button style="background: none; border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 12px; border-radius: 8px; font-size: 11px; margin-left: 5px; cursor: pointer;" onclick="alert('Reschedule appointment')">Reschedule</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY PETS SECTION -->
+    <h2 class="section-title section-highlight" id="pets-section" style="margin-top: 40px;">🐕 My Pets</h2>
+    <div class="pets-grid">
+      <div class="pet-card">
+        <div class="pet-avatar">🐕</div>
+        <div class="pet-name">Max</div>
+        <div class="pet-breed">Golden Retriever • 3 years</div>
+        <div class="pet-info">
+          📍 Last Groom: Apr 1, 2026<br>
+          💇 Next Due: Apr 15, 2026<br>
+          ⭐ Favorite Stylist: Sarah
+        </div>
+        <button class="book-again-btn" onclick="alert('Book grooming for Max')">📅 Book Again</button>
+      </div>
+      <div class="pet-card">
+        <div class="pet-avatar">🐈</div>
+        <div class="pet-name">Luna</div>
+        <div class="pet-breed">Persian Cat • 2 years</div>
+        <div class="pet-info">
+          📍 Last Groom: Mar 28, 2026<br>
+          💇 Next Due: Apr 22, 2026<br>
+          ⭐ Favorite Stylist: Jessica
+        </div>
+        <button class="book-again-btn" onclick="alert('Book grooming for Luna')">📅 Book Again</button>
+      </div>
+      <div class="pet-card">
+        <div class="pet-avatar">🐕</div>
+        <div class="pet-name">Rocky</div>
+        <div class="pet-breed">Poodle • 4 years</div>
+        <div class="pet-info">
+          📍 Last Groom: Mar 20, 2026<br>
+          💇 Next Due: Apr 18, 2026<br>
+          ⭐ Favorite Stylist: Mike
+        </div>
+        <button class="book-again-btn" onclick="alert('Book grooming for Rocky')">📅 Book Again</button>
+      </div>
+    </div>
+
+    <!-- BOOK GROOMING SECTION -->
+    <h2 class="section-title section-highlight" id="book-section" style="margin-top: 40px;">✂️ Book Grooming</h2>
+    <div class="quick-book">
+      <div>
+        <h3>Ready for a pamper session?</h3>
+        <p>Book a grooming appointment for your furry friend</p>
+      </div>
+      <button class="book-btn" onclick="alert('Book new appointment')">+ Book New Appointment</button>
+    </div>
+
+    <!-- GROOMING HISTORY -->
+    <h2 class="section-title section-highlight" id="history-section" style="margin-top: 40px;">📋 Grooming History</h2>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Pet</th>
+          <th>Service</th>
+          <th>Stylist</th>
+          <th>Price</th>
+          <th>My Rating</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Apr 1, 2026</td>
+          <td>🐕 Max</td>
+          <td>Full Grooming</td>
+          <td>Sarah</td>
+          <td>$65</td>
+          <td><div class="rating-stars">★★★★★</div></td>
+        </tr>
+        <tr>
+          <td>Mar 28, 2026</td>
+          <td>🐈 Luna</td>
+          <td>Bath & Brush</td>
+          <td>Jessica</td>
+          <td>$35</td>
+          <td><div class="rating-stars">★★★★★</div></td>
+        </tr>
+        <tr>
+          <td>Mar 20, 2026</td>
+          <td>🐕 Rocky</td>
+          <td>Creative Styling</td>
+          <td>Mike</td>
+          <td>$85</td>
+          <td><div class="rating-stars">★★★★☆</div></td>
+        </tr>
+        <tr>
+          <td>Mar 10, 2026</td>
+          <td>🐕 Max</td>
+          <td>Nail Trim + Ear Clean</td>
+          <td>Sarah</td>
+          <td>$25</td>
+          <td><div class="rating-stars">★★★★★</div></td>
+        </tr>
+        <tr>
+          <td>Feb 28, 2026</td>
+          <td>🐈 Luna</td>
+          <td>De-shedding</td>
+          <td>Jessica</td>
+          <td>$50</td>
+          <td><div class="rating-stars">★★★★★</div></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- MY REVIEWS SECTION -->
+    <h2 class="section-title section-highlight" id="reviews-section" style="margin-top: 40px;">⭐ My Reviews</h2>
+    <div class="reviews-list">
+      <div class="review-item">
+        <div class="appointment-details">
+          <div class="appointment-pet">🐕 Max - Full Grooming</div>
+          <div class="appointment-service">Apr 1, 2026 with Stylist Sarah</div>
+          <div class="rating-stars" style="margin-top: 8px;">★★★★★</div>
+          <div style="color:#64748b; font-size: 13px; margin-top: 5px;">"Amazing service! Max looks so handsome!"</div>
+        </div>
+        <button class="edit-review-btn" onclick="alert('Edit your review')">Edit</button>
+      </div>
+      <div class="review-item">
+        <div class="appointment-details">
+          <div class="appointment-pet">🐈 Luna - Bath & Brush</div>
+          <div class="appointment-service">Mar 28, 2026 with Stylist Jessica</div>
+          <div class="rating-stars" style="margin-top: 8px;">★★★★★</div>
+          <div style="color:#64748b; font-size: 13px; margin-top: 5px;">"Luna was so calm and fluffy after!"</div>
+        </div>
+        <button class="edit-review-btn" onclick="alert('Edit your review')">Edit</button>
+      </div>
+    </div>
+
+    <!-- PAYMENT HISTORY SECTION -->
+    <h2 class="section-title section-highlight" id="payments-section" style="margin-top: 40px;">💰 Payment History</h2>
+    <table class="history-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Service</th>
+          <th>Pet</th>
+          <th>Amount</th>
+          <th>Payment Method</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Apr 1, 2026</td>
+          <td>Full Grooming</td>
+          <td>Max</td>
+          <td>$65</td>
+          <td>Credit Card</td>
+          <td><span class="status-badge status-confirmed">Paid</span></td>
+        </tr>
+        <tr>
+          <td>Mar 28, 2026</td>
+          <td>Bath & Brush</td>
+          <td>Luna</td>
+          <td>$35</td>
+          <td>Cash</td>
+          <td><span class="status-badge status-confirmed">Paid</span></td>
+        </tr>
+        <tr>
+          <td>Mar 20, 2026</td>
+          <td>Creative Styling</td>
+          <td>Rocky</td>
+          <td>$85</td>
+          <td>Credit Card</td>
+          <td><span class="status-badge status-confirmed">Paid</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>
